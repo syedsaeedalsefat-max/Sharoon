@@ -387,7 +387,7 @@ export function AnsysVerificationPanel({ params }: AnsysVerificationPanelProps) 
               />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
               <ReferenceLine yAxisId="left" y={1.0} stroke="#dc2626" strokeDasharray="4 4" label="δ Limit (1.0 mm)" />
-              <ReferenceLine x={2000} stroke="#d97706" strokeDasharray="3 3" />
+              <ReferenceLine yAxisId="left" x={2000} stroke="#d97706" strokeDasharray="3 3" />
               <Line
                 yAxisId="left"
                 type="monotone"

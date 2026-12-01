@@ -6,6 +6,7 @@ import { TelemetryAlarmPanel } from './components/TelemetryAlarmPanel'
 import { BracketSimulator3D } from './components/BracketSimulator3D'
 import { StructuralControlsPanel } from './components/StructuralControlsPanel'
 import { AnsysVerificationPanel } from './components/AnsysVerificationPanel'
+import { ErrorBoundary } from './components/ErrorBoundary'
 
 const DEFAULT_PARAMS: SimulationParams = {
   loadN: BRACKET_GEOMETRY.assignedLoadN, // 2000 N
@@ -31,13 +32,15 @@ export function App() {
         </div>
 
         <div className="lg:col-span-6">
-          <BracketSimulator3D
-            loadN={params.loadN}
-            thicknessMm={params.thicknessMm}
-            material={params.material}
-            gussetEnabled={params.gussetEnabled}
-            results={results}
-          />
+          <ErrorBoundary fallbackTitle="3D WebGL Viewport Unavailable">
+            <BracketSimulator3D
+              loadN={params.loadN}
+              thicknessMm={params.thicknessMm}
+              material={params.material}
+              gussetEnabled={params.gussetEnabled}
+              results={results}
+            />
+          </ErrorBoundary>
         </div>
 
         <div className="lg:col-span-3">
@@ -51,7 +54,9 @@ export function App() {
       </main>
 
       {/* BOTTOM: Full-Width Ansys Verification & Reporting */}
-      <AnsysVerificationPanel params={params} />
+      <ErrorBoundary fallbackTitle="Verification & Chart Panel Error">
+        <AnsysVerificationPanel params={params} />
+      </ErrorBoundary>
     </div>
   )
 }
